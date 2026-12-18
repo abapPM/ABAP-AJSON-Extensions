@@ -84,7 +84,7 @@ CLASS ltcl_ajson_libs IMPLEMENTATION.
       test TYPE REF TO zif_ajson,
       act  TYPE REF TO zif_ajson.
 
-    test = zcl_ajson=>create_empty(
+    test = zcl_ajson=>new(
       )->set(
         iv_path = '/a'
         iv_val  = '1'
@@ -96,9 +96,7 @@ CLASS ltcl_ajson_libs IMPLEMENTATION.
         iv_path = '/d'
         iv_val  = 0 ).
 
-    act = zcl_ajson=>create_from(
-      ii_source_json = test
-      ii_filter = /apmg/cl_ajson_extensions=>filter_empty_zero_null( ) ).
+    act = test->filter( /apmg/cl_ajson_extensions=>filter_empty_zero_null( ) ).
 
     cl_abap_unit_assert=>assert_equals(
       act = act->stringify( )
@@ -112,7 +110,7 @@ CLASS ltcl_ajson_libs IMPLEMENTATION.
       test TYPE REF TO zif_ajson,
       act  TYPE REF TO zif_ajson.
 
-    test = zcl_ajson=>create_empty(
+    test = zcl_ajson=>new(
       )->set(
         iv_path = '/a'
         iv_val  = '1'
@@ -124,9 +122,7 @@ CLASS ltcl_ajson_libs IMPLEMENTATION.
         iv_path = '/d/e'
         iv_val  = 0 ).
 
-    act = zcl_ajson=>create_from(
-      ii_source_json = test
-      ii_filter = /apmg/cl_ajson_extensions=>filter_empty_zero_null( ) ).
+    act = test->filter( /apmg/cl_ajson_extensions=>filter_empty_zero_null( ) ).
 
     cl_abap_unit_assert=>assert_equals(
       act = act->stringify( )
